@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags: []
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 66539407
+    locked: 0
+  - name: ArenaRoads
+    uniqueID: 2083370441
+    locked: 0
+  - name: GroundZones
+    uniqueID: 1521720465
+    locked: 0
+  - name: Buildings
+    uniqueID: 2714454461
+    locked: 0
+  - name: GroundUnits
+    uniqueID: 1009618461
+    locked: 0
+  - name: FlyingUnits
+    uniqueID: 1084874383
+    locked: 0
+  - name: Projectiles
+    uniqueID: 643361269
+    locked: 0
+  - name: VFX
+    uniqueID: 3885229189
+    locked: 0
+  - name: WorldUI
+    uniqueID: 1575031947
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []
