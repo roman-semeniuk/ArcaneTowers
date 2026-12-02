@@ -72,7 +72,7 @@ namespace ArcaneTowers.Units
                 spriteRenderer.color = team == Team.Player ? playerTint : enemyTint;
             }
 
-            movement.Initialize(team, waypoints, data.moveSpeed, animator, spriteRenderer);
+            movement.Initialize(team, lane, waypoints, data.moveSpeed, animator, spriteRenderer);
             combat.Initialize(data, team, movement, animator, spriteRenderer);
         }
 

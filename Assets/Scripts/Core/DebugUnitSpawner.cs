@@ -69,7 +69,7 @@ namespace ArcaneTowers.Core
             GameObject obj = Instantiate(data.unitPrefab, spawnPos, Quaternion.identity);
             if (obj.TryGetComponent(out Unit unit))
             {
-                Transform[] waypoints = arenaWaypoints.GetWaypoints(currentTeam, currentLane);
+                Transform[] waypoints = arenaWaypoints.GetWaypoints(currentTeam, currentLane, data.isFlying);
                 unit.Initialize(data, currentTeam, currentLane, waypoints);
             }
         }

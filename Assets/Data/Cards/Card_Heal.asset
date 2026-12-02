@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779340e5293d6df4f90b8c706a7680d9, type: 3}
+  m_Name: Card_Heal
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.CardData
+  cardName: Heal spell
+  icon: {fileID: 0}
+  energyCost: 3
+  cardType: 1
+  unitData: {fileID: 0}
+  spellKind: 1
+  spellValue: 180
+  spellRadius: 2.5
+  spellPrefab: {fileID: 292420015125648041, guid: 2112a2fd1562fd64c99f9be0bd74fa68, type: 3}

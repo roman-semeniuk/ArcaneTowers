@@ -19,6 +19,7 @@ namespace ArcaneTowers.Units
         private SpriteRenderer spriteRenderer;
 
         private Health currentTarget;
+        private bool isLockedOnTarget;
         private float scanTimer;
         private float attackCooldown;
 
@@ -35,6 +36,7 @@ namespace ArcaneTowers.Units
             animator = anim;
             spriteRenderer = sr;
             currentTarget = null;
+            isLockedOnTarget = false;
             scanTimer = 0f;
             attackCooldown = 0f;
         }
@@ -49,7 +51,9 @@ namespace ArcaneTowers.Units
             attackCooldown -= Time.deltaTime;
             scanTimer -= Time.deltaTime;
 
-            if (currentTarget == null || !currentTarget.IsAlive || scanTimer <= 0f)
+            ValidateLockedTarget();
+
+            if (!isLockedOnTarget && (currentTarget == null || scanTimer <= 0f))
             {
                 scanTimer = 0.15f;
                 currentTarget = BattleRegistry.FindBestTarget(
@@ -67,15 +71,16 @@ namespace ArcaneTowers.Units
                 return;
             }
 
-            float effectiveRange = currentTarget.IsBuilding ? data.attackRange + 0.6f : data.attackRange;
+            float effectiveRange = GetEffectiveAttackRange(currentTarget);
             float distance = Vector2.Distance(transform.position, currentTarget.transform.position);
 
-            if (distance > effectiveRange)
+            if (!isLockedOnTarget && distance > effectiveRange)
             {
                 movement.MoveTowardsPoint(currentTarget.transform.position);
                 return;
             }
 
+            isLockedOnTarget = true;
             movement.Stop();
             FaceTarget(currentTarget.transform.position.x);
 
@@ -84,6 +89,33 @@ namespace ArcaneTowers.Units
                 PerformAttack(currentTarget);
                 attackCooldown = data.attackInterval;
             }
+        }
+
+        private void ValidateLockedTarget()
+        {
+            if (currentTarget == null || !currentTarget.IsAlive)
+            {
+                currentTarget = null;
+                isLockedOnTarget = false;
+                return;
+            }
+
+            if (!isLockedOnTarget)
+            {
+                return;
+            }
+
+            float lockBreakRange = GetEffectiveAttackRange(currentTarget) + 0.25f;
+            if (Vector2.Distance(transform.position, currentTarget.transform.position) > lockBreakRange)
+            {
+                isLockedOnTarget = false;
+                currentTarget = null;
+            }
+        }
+
+        private float GetEffectiveAttackRange(Health target)
+        {
+            return target.IsBuilding ? data.attackRange + 0.6f : data.attackRange;
         }
 
         private void PerformAttack(Health target)

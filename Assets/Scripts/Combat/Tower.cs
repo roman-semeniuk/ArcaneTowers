@@ -31,6 +31,7 @@ namespace ArcaneTowers.Combat
         public event Action<Tower> OnTowerDestroyed;
 
         private Health health;
+        private Health currentTarget;
         private float attackTimer;
 
         private void Awake()
@@ -92,24 +93,33 @@ namespace ArcaneTowers.Combat
             }
 
             attackTimer -= Time.deltaTime;
-            if (attackTimer > 0f)
+
+            if (!IsValidLockedTarget(currentTarget))
             {
-                return;
+                currentTarget = BattleRegistry.FindBestTarget(
+                    transform.position,
+                    team,
+                    attackRange,
+                    true,
+                    true,
+                    false);
             }
 
-            Health target = BattleRegistry.FindBestTarget(
-                transform.position,
-                team,
-                attackRange,
-                true,
-                true,
-                false);
-
-            if (target != null)
+            if (currentTarget != null && attackTimer <= 0f)
             {
-                Shoot(target);
+                Shoot(currentTarget);
                 attackTimer = attackInterval;
             }
+        }
+
+        private bool IsValidLockedTarget(Health target)
+        {
+            if (target == null || !target.IsAlive)
+            {
+                return false;
+            }
+
+            return Vector2.Distance(transform.position, target.transform.position) <= attackRange;
         }
 
         private void Shoot(Health target)

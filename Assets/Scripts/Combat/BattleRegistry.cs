@@ -57,6 +57,20 @@ namespace ArcaneTowers.Combat
             return new List<Tower>(allTowers);
         }
 
+        public static bool IsSideTowerDestroyed(Team towerTeam, Lane lane)
+        {
+            for (int i = 0; i < allTowers.Count; i++)
+            {
+                Tower tower = allTowers[i];
+                if (tower != null && !tower.IsMainFortress && tower.Team == towerTeam && tower.Lane == lane)
+                {
+                    return tower.IsDestroyed;
+                }
+            }
+
+            return false;
+        }
+
         public static Health FindBestTarget(
             Vector2 from,
             Team attackerTeam,

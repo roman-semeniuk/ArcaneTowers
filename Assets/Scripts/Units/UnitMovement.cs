@@ -1,3 +1,4 @@
+using ArcaneTowers.Combat;
 using ArcaneTowers.Core;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ namespace ArcaneTowers.Units
         private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
 
         private Team team;
+        private Lane lane;
         private Transform[] waypoints;
         private int currentWaypointIndex;
         private float moveSpeed;
@@ -16,12 +18,14 @@ namespace ArcaneTowers.Units
 
         public void Initialize(
             Team unitTeam,
+            Lane unitLane,
             Transform[] laneWaypoints,
             float speed,
             Animator anim,
             SpriteRenderer sr)
         {
             team = unitTeam;
+            lane = unitLane;
             waypoints = laneWaypoints;
             moveSpeed = speed;
             animator = anim;
@@ -38,7 +42,8 @@ namespace ArcaneTowers.Units
             }
 
             while (currentWaypointIndex < waypoints.Length - 1 &&
-                   HasReachedOrPassed(waypoints[currentWaypointIndex]))
+                   (HasReachedOrPassed(waypoints[currentWaypointIndex]) ||
+                    ShouldSkipDestroyedSideTower(waypoints[currentWaypointIndex])))
             {
                 currentWaypointIndex++;
             }
@@ -86,12 +91,18 @@ namespace ArcaneTowers.Units
             float spawnY = transform.position.y;
             for (int i = 0; i < waypoints.Length; i++)
             {
-                if (waypoints[i] == null)
+                Transform wp = waypoints[i];
+                if (wp == null)
                 {
                     continue;
                 }
 
-                float wpY = waypoints[i].position.y;
+                if (i < waypoints.Length - 1 && ShouldSkipDestroyedSideTower(wp))
+                {
+                    continue;
+                }
+
+                float wpY = wp.position.y;
                 if (team == Team.Player && wpY >= spawnY - 0.1f)
                 {
                     return i;
@@ -104,6 +115,23 @@ namespace ArcaneTowers.Units
             }
 
             return waypoints.Length - 1;
+        }
+
+        private bool ShouldSkipDestroyedSideTower(Transform wp)
+        {
+            if (wp == null)
+            {
+                return true;
+            }
+
+            bool isBridge = Mathf.Abs(wp.position.y) <= 0.5f;
+            if (isBridge)
+            {
+                return false;
+            }
+
+            Team opponentTeam = team == Team.Player ? Team.Enemy : Team.Player;
+            return BattleRegistry.IsSideTowerDestroyed(opponentTeam, lane);
         }
 
         private bool HasReachedOrPassed(Transform wp)

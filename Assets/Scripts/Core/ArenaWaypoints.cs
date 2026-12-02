@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ArcaneTowers.Core
@@ -24,7 +25,7 @@ namespace ArcaneTowers.Core
             return worldPos.x < 0f ? Lane.Left : Lane.Right;
         }
 
-        public Transform[] GetWaypoints(Team team, Lane lane)
+        public Transform[] GetWaypoints(Team team, Lane lane, bool isFlying = false)
         {
             Transform[] source = lane == Lane.Left ? leftLaneWaypoints : rightLaneWaypoints;
             if (source == null || source.Length == 0)
@@ -32,20 +33,38 @@ namespace ArcaneTowers.Core
                 return Array.Empty<Transform>();
             }
 
-            Transform[] result = new Transform[source.Length];
-            if (team == Team.Player)
+            var filtered = new List<Transform>(source.Length);
+            int count = source.Length;
+
+            for (int step = 0; step < count; step++)
             {
-                Array.Copy(source, result, source.Length);
-            }
-            else
-            {
-                for (int i = 0; i < source.Length; i++)
+                int idx = team == Team.Player ? step : (count - 1 - step);
+                Transform wp = source[idx];
+                if (wp == null)
                 {
-                    result[i] = source[source.Length - 1 - i];
+                    continue;
                 }
+
+                float y = wp.position.y;
+                bool isOwnSide = team == Team.Player
+                    ? y < riverY - 0.25f
+                    : y > riverY + 0.25f;
+
+                if (isOwnSide)
+                {
+                    continue;
+                }
+
+                bool isBridge = Mathf.Abs(y - riverY) <= 0.5f;
+                if (isFlying && isBridge)
+                {
+                    continue;
+                }
+
+                filtered.Add(wp);
             }
 
-            return result;
+            return filtered.ToArray();
         }
 
         private void OnDrawGizmos()
