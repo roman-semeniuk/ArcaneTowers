@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d290939456b51446a84bad60f4d9c2a, type: 3}
+  m_Name: WarriorData
+  m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.UnitData
+  unitName: Warrior
+  maxHealth: 480
+  moveSpeed: 2.2
+  attackDamage: 75
+  attackInterval: 1.1
+  attackRange: 0.9
+  detectionRange: 3.8
+  isFlying: 0
+  canTargetGround: 1
+  canTargetAir: 0
+  canTargetBuildings: 1
+  unitPrefab: {fileID: 1861315744751851575, guid: 4ea54e17f5152784dbb067955cdfff2b, type: 3}
+  projectilePrefab: {fileID: 0}
