@@ -1,4 +1,5 @@
 using ArcaneTowers.Combat;
+using ArcaneTowers.Core;
 using UnityEngine;
 
 namespace ArcaneTowers.Data
@@ -8,9 +9,12 @@ namespace ArcaneTowers.Data
     {
         [Header("General")]
         public string unitName;
+        public UnitRole role = UnitRole.Melee;
         public float maxHealth = 480f;
         public float moveSpeed = 2.2f;
         public float bodyRadius;
+        public float bodyMass = 1f;
+        public bool knockbackImmune;
 
         public float GetEffectiveBodyRadius()
         {
@@ -19,7 +23,7 @@ namespace ArcaneTowers.Data
                 return bodyRadius;
             }
 
-            return maxHealth >= 1000f ? 0.36f : 0.24f;
+            return role == UnitRole.Tank ? 0.36f : 0.24f;
         }
 
         [Header("Combat")]

@@ -19,7 +19,6 @@ namespace ArcaneTowers.Cards
         [SerializeField] private Vector2 spawnVfxOffset = new Vector2(0f, -0.22f);
 
         public event Action<CardData, Team> OnCardPlayed;
-        public event Action<Team, float> OnBuildingDamaged;
 
         public bool IsValidPlacement(Team team, CardType type, Vector2 worldPos)
         {
@@ -39,10 +38,7 @@ namespace ArcaneTowers.Cards
             }
 
             float riverY = arenaWaypoints.RiverY;
-            bool onBridge = Mathf.Abs(Mathf.Abs(worldPos.x) - 3.75f) <= 0.95f;
-            bool inRiverWater = Mathf.Abs(worldPos.y - riverY) < 0.45f && !onBridge;
-
-            if (inRiverWater)
+            if (arenaWaypoints.IsInRiverWater(worldPos))
             {
                 return false;
             }
@@ -57,7 +53,7 @@ namespace ArcaneTowers.Cards
                 }
 
                 bool pocketOpen = BattleRegistry.IsSideTowerDestroyed(Team.Enemy, lane);
-                return pocketOpen && worldPos.y <= 3.7f;
+                return pocketOpen && worldPos.y <= arenaWaypoints.PlayerPocketMaxY;
             }
 
             if (worldPos.y >= riverY - 0.15f)
@@ -66,7 +62,7 @@ namespace ArcaneTowers.Cards
             }
 
             bool enemyPocketOpen = BattleRegistry.IsSideTowerDestroyed(Team.Player, lane);
-            return enemyPocketOpen && worldPos.y >= -4.7f;
+            return enemyPocketOpen && worldPos.y >= arenaWaypoints.EnemyPocketMinY;
         }
 
         public bool TryPlayCard(Team team, int slotIndex, Vector2 worldPos)
@@ -113,14 +109,14 @@ namespace ArcaneTowers.Cards
                     }
                     if (unitObj.TryGetComponent(out Unit unit))
                     {
-                        unit.Initialize(card.unitData, team, lane, waypoints);
+                        unit.Initialize(card.unitData, team, lane, waypoints, arenaWaypoints);
                     }
                 }
             }
             else if (card.spellPrefab != null)
             {
                 SpellEffect spell = Instantiate(card.spellPrefab, worldPos, Quaternion.identity, parent);
-                spell.Cast(card, team, worldPos, damage => OnBuildingDamaged?.Invoke(team, damage));
+                spell.Cast(card, team, worldPos);
             }
 
             OnCardPlayed?.Invoke(card, team);

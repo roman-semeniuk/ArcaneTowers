@@ -45,6 +45,8 @@ namespace ArcaneTowers.UI
 
         private AIDifficulty selectedDifficulty = AIDifficulty.Easy;
         private float hpRefreshTimer;
+        private int lastDisplayedEnergy = -1;
+        private int lastDisplayedMaxEnergy = -1;
 
         private void Awake()
         {
@@ -247,9 +249,19 @@ namespace ArcaneTowers.UI
                 energyBarFill.fillAmount = Mathf.Clamp01(current / max);
             }
 
+            int currentInt = Mathf.FloorToInt(current);
+            int maxInt = Mathf.RoundToInt(max);
+            if (currentInt == lastDisplayedEnergy && maxInt == lastDisplayedMaxEnergy)
+            {
+                return;
+            }
+
+            lastDisplayedEnergy = currentInt;
+            lastDisplayedMaxEnergy = maxInt;
+
             if (energyText != null)
             {
-                energyText.text = $"{Mathf.FloorToInt(current)} / {Mathf.RoundToInt(max)}";
+                energyText.text = $"{currentInt} / {maxInt}";
             }
 
             RefreshSlotAffordability();

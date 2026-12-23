@@ -34,6 +34,8 @@ namespace ArcaneTowers.Units
 
         private static PhysicsMaterial2D sharedZeroFrictionMat;
 
+        private int buildingsLayerId;
+        private int flyingUnitsLayerId;
         private Health health;
         private UnitMovement movement;
         private UnitCombat combat;
@@ -87,9 +89,12 @@ namespace ArcaneTowers.Units
             {
                 hoverBaseY = visualRoot.localPosition.y;
             }
+
+            buildingsLayerId = SortingLayer.NameToID("Buildings");
+            flyingUnitsLayerId = SortingLayer.NameToID("FlyingUnits");
         }
 
-        public void Initialize(UnitData data, Team team, Lane lane, Transform[] waypoints)
+        public void Initialize(UnitData data, Team team, Lane lane, Transform[] waypoints, ArenaWaypoints waypointsSource = null)
         {
             if (data == null)
             {
@@ -104,6 +109,7 @@ namespace ArcaneTowers.Units
             }
             ConfigureUnitPhysics(data);
 
+            health.SetUnitData(data);
             health.Initialize(team, data.maxHealth, false, data.isFlying);
             health.OnDied += HandleDied;
 
@@ -113,9 +119,10 @@ namespace ArcaneTowers.Units
             }
 
             ApplyTeamVisuals(team);
+            ApplySortingLayer();
             UpdateDepthSorting();
 
-            movement.Initialize(team, lane, waypoints, data.moveSpeed, animator, spriteRenderer, bodyRb, footCollider, data.isFlying);
+            movement.Initialize(team, lane, waypoints, data.moveSpeed, animator, spriteRenderer, bodyRb, footCollider, data.isFlying, waypointsSource);
             combat.Initialize(data, team, movement, animator, spriteRenderer, health);
         }
 
@@ -158,7 +165,7 @@ namespace ArcaneTowers.Units
             bodyRb.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
             bodyRb.linearDamping = 12f;
             bodyRb.angularDamping = 0f;
-            bodyRb.mass = (!data.isFlying && data.maxHealth >= 1000f) ? 5f : 1f;
+            bodyRb.mass = data.isFlying ? 1f : Mathf.Max(0.1f, data.bodyMass);
             bodyRb.sharedMaterial = sharedZeroFrictionMat;
             bodyRb.simulated = true;
 
@@ -235,6 +242,27 @@ namespace ArcaneTowers.Units
             UpdateDepthSorting();
         }
 
+        private void ApplySortingLayer()
+        {
+            if (spriteRenderer == null)
+            {
+                return;
+            }
+
+            if (isFlyingUnit)
+            {
+                spriteRenderer.sortingLayerID = flyingUnitsLayerId;
+                if (propellerRenderer != null)
+                {
+                    propellerRenderer.sortingLayerID = flyingUnitsLayerId;
+                }
+            }
+            else
+            {
+                spriteRenderer.sortingLayerID = buildingsLayerId;
+            }
+        }
+
         private void UpdateDepthSorting()
         {
             if (spriteRenderer == null)
@@ -245,12 +273,10 @@ namespace ArcaneTowers.Units
             if (isFlyingUnit)
             {
                 int droneOrder = Mathf.RoundToInt(-transform.position.y * 100f);
-                spriteRenderer.sortingLayerName = "FlyingUnits";
                 spriteRenderer.sortingOrder = droneOrder;
 
                 if (propellerRenderer != null)
                 {
-                    propellerRenderer.sortingLayerName = "FlyingUnits";
                     propellerRenderer.sortingOrder = droneOrder + 1;
                 }
             }
@@ -258,8 +284,6 @@ namespace ArcaneTowers.Units
             {
                 Vector2 offset = footCollider != null ? footCollider.offset : footColliderOffset;
                 float footWorldY = transform.TransformPoint(offset).y;
-
-                spriteRenderer.sortingLayerName = "Buildings";
                 spriteRenderer.sortingOrder = Mathf.RoundToInt(-footWorldY * 100f);
             }
         }

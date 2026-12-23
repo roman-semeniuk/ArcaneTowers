@@ -43,4 +43,11 @@ namespace ArcaneTowers.Core
         Easy,
         Smart
     }
+
+    public enum UnitRole
+    {
+        Light,
+        Melee,
+        Tank
+    }
 }

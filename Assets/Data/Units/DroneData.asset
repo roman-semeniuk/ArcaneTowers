@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: DroneData
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.UnitData
   unitName: Drone
+  role: 0
   maxHealth: 307
   moveSpeed: 1.44
+  bodyRadius: 0
+  bodyMass: 1
+  knockbackImmune: 0
   attackDamage: 90
   attackInterval: 1.1
   attackRange: 3.8

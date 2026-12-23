@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: ArcherData
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.UnitData
   unitName: Archer
+  role: 0
   maxHealth: 304
   moveSpeed: 0.96
+  bodyRadius: 0
+  bodyMass: 1
+  knockbackImmune: 0
   attackDamage: 112
   attackInterval: 0.9
   attackRange: 3.2

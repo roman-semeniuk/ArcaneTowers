@@ -23,7 +23,6 @@ namespace ArcaneTowers.Combat
         [SerializeField] private float buildingDamageMultiplier = DefaultBuildingDamageMultiplier;
         [SerializeField] private float fireballKnockbackSpeed = 4.5f;
         [SerializeField] private float fireballKnockbackDuration = 0.2f;
-        [SerializeField] private float knockbackMaxUnitHP = 1000f;
         [SerializeField] private Transform impactShadow;
         [SerializeField] private Transform explosionVisual;
         [SerializeField] private Light2D impactLight;
@@ -69,8 +68,7 @@ namespace ArcaneTowers.Combat
         public void Cast(
             CardData spellCard,
             Team casterTeam,
-            Vector2 targetPos,
-            Action<float> onBuildingDamage = null)
+            Vector2 targetPos)
         {
             if (spellCard == null)
             {
@@ -92,7 +90,7 @@ namespace ArcaneTowers.Combat
 
             if (spellCard.spellKind == SpellKind.DamageAoE)
             {
-                StartCoroutine(ExecuteDamageRoutine(spellCard, casterTeam, targetPos, onBuildingDamage));
+                StartCoroutine(ExecuteDamageRoutine(spellCard, casterTeam, targetPos));
             }
             else
             {
@@ -103,8 +101,7 @@ namespace ArcaneTowers.Combat
         private IEnumerator ExecuteDamageRoutine(
             CardData spellCard,
             Team casterTeam,
-            Vector2 targetPos,
-            Action<float> onBuildingDamage)
+            Vector2 targetPos)
         {
             if (impactVisualRoot != null)
             {
@@ -217,7 +214,6 @@ namespace ArcaneTowers.Combat
                 enemyTeam,
                 true);
 
-            float buildingDamage = 0f;
             foreach (Health target in targets)
             {
                 if (target == null || !target.IsAlive)
@@ -225,16 +221,13 @@ namespace ArcaneTowers.Combat
                     continue;
                 }
 
-                float hpBefore = target.CurrentHP;
                 float damage = target.IsBuilding ? spellCard.spellValue * buildingDamageMultiplier : spellCard.spellValue;
                 target.TakeDamage(damage);
 
-                if (target.IsBuilding)
-                {
-                    buildingDamage += Mathf.Min(hpBefore, damage);
-                }
-                else if (target.IsAlive && target.MaxHP < knockbackMaxUnitHP &&
-                         target.TryGetComponent(out UnitMovement targetMovement))
+                bool canKnockback = !target.IsBuilding &&
+                                    target.IsAlive &&
+                                    (target.UnitData == null || !target.UnitData.knockbackImmune);
+                if (canKnockback && target.TryGetComponent(out UnitMovement targetMovement))
                 {
                     Vector2 pushDir = (Vector2)target.transform.position - targetPos;
                     if (pushDir.sqrMagnitude < 0.0001f)
@@ -248,11 +241,6 @@ namespace ArcaneTowers.Combat
 
                     targetMovement.ApplyKnockback(pushDir * fireballKnockbackSpeed, fireballKnockbackDuration);
                 }
-            }
-
-            if (buildingDamage > 0f)
-            {
-                onBuildingDamage?.Invoke(buildingDamage);
             }
 
             float postElapsed = 0f;

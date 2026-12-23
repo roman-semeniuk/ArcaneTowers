@@ -18,11 +18,32 @@ namespace ArcaneTowers.Core
         [SerializeField] private float riverWallHeight = 0.60f;
         [SerializeField] private float riverWallOuterX = 7.0f;
 
+        [Header("Pocket Placement Bounds")]
+        [SerializeField] private float playerPocketMaxY = 3.7f;
+        [SerializeField] private float enemyPocketMinY = -4.7f;
+
         public Rect ArenaRect => arenaRect;
         public float RiverY => riverY;
         public float BridgeCenterX => bridgeCenterX;
         public float BridgeHalfWidth => bridgeHalfWidth;
         public float RiverWallHeight => riverWallHeight;
+        public float PlayerPocketMaxY => playerPocketMaxY;
+        public float EnemyPocketMinY => enemyPocketMinY;
+
+        public bool IsOnBridgeX(float worldX, float extraMargin = 0.23f)
+        {
+            return Mathf.Abs(Mathf.Abs(worldX) - bridgeCenterX) <= bridgeHalfWidth + extraMargin;
+        }
+
+        public bool IsInRiverWater(Vector2 worldPos)
+        {
+            return Mathf.Abs(worldPos.y - riverY) < 0.45f && !IsOnBridgeX(worldPos.x);
+        }
+
+        public bool IsBridgeWaypoint(Transform wp)
+        {
+            return wp != null && Mathf.Abs(wp.position.y - riverY) <= 0.6f;
+        }
 
         private void Awake()
         {
@@ -121,8 +142,7 @@ namespace ArcaneTowers.Core
                     continue;
                 }
 
-                bool isBridge = Mathf.Abs(y - riverY) <= 0.5f;
-                if (isFlying && isBridge)
+                if (isFlying && IsBridgeWaypoint(wp))
                 {
                     continue;
                 }

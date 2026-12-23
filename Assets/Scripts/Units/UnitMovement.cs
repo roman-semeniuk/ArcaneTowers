@@ -38,7 +38,8 @@ namespace ArcaneTowers.Units
             SpriteRenderer sr,
             Rigidbody2D rigidbody2D = null,
             CircleCollider2D collider2D = null,
-            bool flying = false)
+            bool flying = false,
+            ArenaWaypoints waypointsRef = null)
         {
             team = unitTeam;
             lane = unitLane;
@@ -52,6 +53,7 @@ namespace ArcaneTowers.Units
             hasMoveIntent = false;
             knockbackVelocity = Vector2.zero;
             knockbackTimer = 0f;
+            arenaWaypoints = waypointsRef != null ? waypointsRef : arenaWaypoints;
             if (arenaWaypoints == null)
             {
                 arenaWaypoints = FindAnyObjectByType<ArenaWaypoints>();
@@ -248,7 +250,7 @@ namespace ArcaneTowers.Units
             float bestSurfaceDist = float.MaxValue;
             Vector2 bestClosestWall = Vector2.zero;
 
-            List<Tower> towers = BattleRegistry.GetAllTowers();
+            IReadOnlyList<Tower> towers = BattleRegistry.GetAllTowers();
             for (int i = 0; i < towers.Count; i++)
             {
                 Tower tower = towers[i];
@@ -378,14 +380,23 @@ namespace ArcaneTowers.Units
                 return true;
             }
 
-            bool isBridge = Mathf.Abs(wp.position.y) <= 1.0f;
-            if (isBridge)
+            if (IsBridgeWaypoint(wp))
             {
                 return false;
             }
 
             Team opponentTeam = team == Team.Player ? Team.Enemy : Team.Player;
             return BattleRegistry.IsSideTowerDestroyed(opponentTeam, lane);
+        }
+
+        private bool IsBridgeWaypoint(Transform wp)
+        {
+            if (arenaWaypoints != null)
+            {
+                return arenaWaypoints.IsBridgeWaypoint(wp);
+            }
+
+            return wp != null && Mathf.Abs(wp.position.y) <= 0.6f;
         }
 
         private bool HasReachedOrPassed(Transform wp)
@@ -398,8 +409,7 @@ namespace ArcaneTowers.Units
             Vector2 origin = GetMoveOrigin();
             float dist = Vector2.Distance(origin, wp.position);
 
-            bool isBridge = Mathf.Abs(wp.position.y) <= 0.6f;
-            if (isBridge && !isFlying)
+            if (IsBridgeWaypoint(wp) && !isFlying)
             {
                 bool alignedWithBridge = Mathf.Abs(origin.x - wp.position.x) <= 0.85f;
                 if (!alignedWithBridge)

@@ -1,5 +1,6 @@
 using System;
 using ArcaneTowers.Core;
+using ArcaneTowers.Data;
 using UnityEngine;
 
 namespace ArcaneTowers.Combat
@@ -9,6 +10,7 @@ namespace ArcaneTowers.Combat
         public Team Team { get; private set; }
         public bool IsBuilding { get; private set; }
         public bool IsFlying { get; private set; }
+        public UnitData UnitData { get; private set; }
         public float MaxHP { get; private set; }
         public float CurrentHP { get; private set; }
         public bool IsAlive { get; private set; }
@@ -53,6 +55,11 @@ namespace ArcaneTowers.Combat
         public void SetBodyCollider(Collider2D col)
         {
             BodyCollider = col;
+        }
+
+        public void SetUnitData(UnitData data)
+        {
+            UnitData = data;
         }
 
         public Vector2 GetFootPosition()

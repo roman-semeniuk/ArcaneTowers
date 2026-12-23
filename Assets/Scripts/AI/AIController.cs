@@ -19,8 +19,6 @@ namespace ArcaneTowers.AI
         private const float OwnHalfThreatY = 0.4f;
         private const float AntiClumpRadius = 1.65f;
         private const float TowerAvoidRadius = 1.45f;
-        private const float TankHpThreshold = 1200f;
-        private const float MeleeHpThreshold = 600f;
 
         private struct LaneState
         {
@@ -379,6 +377,7 @@ namespace ArcaneTowers.AI
                     state.ActiveEnemyHp += enemy.CurrentHP;
                 }
 
+                UnitRole role = GetUnitRole(enemy);
                 if (enemy.IsFlying)
                 {
                     state.AirCount++;
@@ -389,7 +388,7 @@ namespace ArcaneTowers.AI
                         state.SupportPos = pos;
                     }
                 }
-                else if (enemy.MaxHP >= TankHpThreshold)
+                else if (role == UnitRole.Tank)
                 {
                     state.TankCount++;
                     if (pos.y > tankY)
@@ -397,7 +396,7 @@ namespace ArcaneTowers.AI
                         tankY = pos.y;
                     }
                 }
-                else if (enemy.MaxHP >= MeleeHpThreshold)
+                else if (role == UnitRole.Melee)
                 {
                     state.MeleeCount++;
                 }
@@ -439,7 +438,7 @@ namespace ArcaneTowers.AI
 
                 state.AllyCount++;
 
-                if (ally.MaxHP >= TankHpThreshold)
+                if (GetUnitRole(ally) == UnitRole.Tank)
                 {
                     state.AllyTank = ally;
                 }
@@ -477,7 +476,7 @@ namespace ArcaneTowers.AI
         {
             float buildingDmg = card.spellValue * SpellEffect.DefaultBuildingDamageMultiplier;
 
-            List<Tower> allTowers = BattleRegistry.GetAllTowers();
+            IReadOnlyList<Tower> allTowers = BattleRegistry.GetAllTowers();
             foreach (Tower tower in allTowers)
             {
                 if (tower == null || tower.IsDestroyed || tower.Team != Team.Player ||
@@ -575,7 +574,7 @@ namespace ArcaneTowers.AI
                         flyingHit++;
                     }
 
-                    if (hit.MaxHP < MeleeHpThreshold)
+                    if (GetUnitRole(hit) == UnitRole.Light)
                     {
                         supportHit++;
                     }
@@ -651,7 +650,7 @@ namespace ArcaneTowers.AI
 
                     injuredCount++;
                     restoreValue += Mathf.Min(c.MaxHP - c.CurrentHP, card.spellValue) * 0.08f;
-                    if (c.MaxHP >= TankHpThreshold)
+                    if (GetUnitRole(c) == UnitRole.Tank)
                     {
                         includesTank = true;
                     }
@@ -952,6 +951,7 @@ namespace ArcaneTowers.AI
                 new Vector2(laneX + sideSign * 1.55f, Mathf.Max(2.6f, desired.y + 0.6f))
             };
 
+            IReadOnlyList<Tower> towers = BattleRegistry.GetAllTowers();
             Vector2 bestPos = desired;
             float bestClearance = float.MinValue;
 
@@ -979,7 +979,6 @@ namespace ArcaneTowers.AI
                 }
 
                 float towerPenalty = 0f;
-                List<Tower> towers = BattleRegistry.GetAllTowers();
                 foreach (Tower tower in towers)
                 {
                     if (tower == null || tower.IsDestroyed || tower.Team != Team.Enemy)
@@ -1016,13 +1015,18 @@ namespace ArcaneTowers.AI
                     continue;
                 }
 
-                if (ally.IsFlying || (ally.MaxHP > 200f && ally.MaxHP < MeleeHpThreshold))
+                if (ally.IsFlying || (ally.UnitData != null && ally.UnitData.canTargetAir))
                 {
                     return true;
                 }
             }
 
             return false;
+        }
+
+        private static UnitRole GetUnitRole(Health unit)
+        {
+            return unit != null && unit.UnitData != null ? unit.UnitData.role : UnitRole.Melee;
         }
 
         private Vector2 PredictSpellTargetPos(Health target)
@@ -1033,16 +1037,7 @@ namespace ArcaneTowers.AI
                 return pos;
             }
 
-            float speed = 0.96f;
-            if (target.IsFlying)
-            {
-                speed = 1.44f;
-            }
-            else if (target.MaxHP >= TankHpThreshold)
-            {
-                speed = 0.72f;
-            }
-
+            float speed = target.UnitData != null ? target.UnitData.moveSpeed : 1f;
             return ClampToArena(pos + Vector2.up * (speed * FireballDropDuration * 0.75f));
         }
 
@@ -1084,7 +1079,7 @@ namespace ArcaneTowers.AI
 
         private Tower GetWeakestPlayerTowerOnLane(Lane lane)
         {
-            List<Tower> towers = BattleRegistry.GetAllTowers();
+            IReadOnlyList<Tower> towers = BattleRegistry.GetAllTowers();
             Tower mainFortress = null;
 
             foreach (Tower tower in towers)
@@ -1124,7 +1119,7 @@ namespace ArcaneTowers.AI
 
         private List<Health> GetActiveByTeam(Team team, bool includeBuildings)
         {
-            List<Health> all = BattleRegistry.GetAllActive();
+            IReadOnlyList<Health> all = BattleRegistry.GetAllActive();
             var result = new List<Health>();
             foreach (Health item in all)
             {

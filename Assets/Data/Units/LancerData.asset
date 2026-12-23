@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: LancerData
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.UnitData
   unitName: Lancer
+  role: 2
   maxHealth: 1885
   moveSpeed: 0.72
+  bodyRadius: 0
+  bodyMass: 5
+  knockbackImmune: 1
   attackDamage: 127
   attackInterval: 1.5
   attackRange: 2.2

@@ -12,6 +12,7 @@ namespace ArcaneTowers.Cards
     public class CardPlacementController : MonoBehaviour
     {
         [SerializeField] private Camera mainCamera;
+        [SerializeField] private ArenaWaypoints arenaWaypoints;
         [SerializeField] private BattleSpawner battleSpawner;
         [SerializeField] private EnergySystem playerEnergy;
         [SerializeField] private CardSystem playerCards;
@@ -37,6 +38,7 @@ namespace ArcaneTowers.Cards
         private SpriteRenderer rightBridgePocketHighlight;
         private bool isDragging;
         private bool inputEnabled = true;
+        private bool visualsVisible = true;
 
         private void Awake()
         {
@@ -56,10 +58,17 @@ namespace ArcaneTowers.Cards
                 return;
             }
 
-            ArenaWaypoints aw = FindAnyObjectByType<ArenaWaypoints>();
-            float riverY = aw != null ? aw.RiverY : -0.5f;
-            float minY = aw != null ? aw.ArenaRect.yMin : -8.55f;
-            float width = aw != null ? aw.ArenaRect.width : 11.5f;
+            if (arenaWaypoints == null)
+            {
+                arenaWaypoints = FindAnyObjectByType<ArenaWaypoints>();
+            }
+
+            float riverY = arenaWaypoints != null ? arenaWaypoints.RiverY : -0.5f;
+            float minY = arenaWaypoints != null ? arenaWaypoints.ArenaRect.yMin : -8.55f;
+            float width = arenaWaypoints != null ? arenaWaypoints.ArenaRect.width : 11.5f;
+            float bridgeX = arenaWaypoints != null ? arenaWaypoints.BridgeCenterX : 3.75f;
+            float bridgeWidth = arenaWaypoints != null ? (arenaWaypoints.BridgeHalfWidth + 0.23f) * 2f : 1.9f;
+            float pocketTop = arenaWaypoints != null ? arenaWaypoints.PlayerPocketMaxY : 3.7f;
             float halfWidth = width * 0.5f;
 
             float southTop = riverY - 0.45f;
@@ -71,16 +80,15 @@ namespace ArcaneTowers.Cards
 
             leftBridgeBaseHighlight = CreateZonePiece(
                 "LeftBridgeBaseHighlight",
-                new Vector3(-3.75f, riverY - 0.15f, 0f),
-                new Vector3(1.9f, 0.6f, 1f));
+                new Vector3(-bridgeX, riverY - 0.15f, 0f),
+                new Vector3(bridgeWidth, 0.6f, 1f));
 
             rightBridgeBaseHighlight = CreateZonePiece(
                 "RightBridgeBaseHighlight",
-                new Vector3(3.75f, riverY - 0.15f, 0f),
-                new Vector3(1.9f, 0.6f, 1f));
+                new Vector3(bridgeX, riverY - 0.15f, 0f),
+                new Vector3(bridgeWidth, 0.6f, 1f));
 
             float pocketBottom = riverY + 0.45f;
-            float pocketTop = 3.7f;
             float pocketHeight = pocketTop - pocketBottom;
             float pocketCenterY = (pocketBottom + pocketTop) * 0.5f;
 
@@ -91,8 +99,8 @@ namespace ArcaneTowers.Cards
 
             leftBridgePocketHighlight = CreateZonePiece(
                 "LeftBridgePocketHighlight",
-                new Vector3(-3.75f, riverY + 0.3f, 0f),
-                new Vector3(1.9f, 0.3f, 1f));
+                new Vector3(-bridgeX, riverY + 0.3f, 0f),
+                new Vector3(bridgeWidth, 0.3f, 1f));
 
             rightPocketHighlight = CreateZonePiece(
                 "RightPocketZoneHighlight",
@@ -101,8 +109,8 @@ namespace ArcaneTowers.Cards
 
             rightBridgePocketHighlight = CreateZonePiece(
                 "RightBridgePocketHighlight",
-                new Vector3(3.75f, riverY + 0.3f, 0f),
-                new Vector3(1.9f, 0.3f, 1f));
+                new Vector3(bridgeX, riverY + 0.3f, 0f),
+                new Vector3(bridgeWidth, 0.3f, 1f));
         }
 
         private SpriteRenderer CreateZonePiece(string objName, Vector3 pos, Vector3 scale)
@@ -286,6 +294,7 @@ namespace ArcaneTowers.Cards
 
         private void UpdatePlacementVisuals(CardData card, Vector2 worldPos, bool isOverUI)
         {
+            visualsVisible = true;
             if (card.cardType == CardType.Troop)
             {
                 bool leftOpen = BattleRegistry.IsSideTowerDestroyed(Team.Enemy, Lane.Left);
@@ -362,6 +371,12 @@ namespace ArcaneTowers.Cards
 
         private void HideVisuals()
         {
+            if (!visualsVisible)
+            {
+                return;
+            }
+
+            visualsVisible = false;
             SetActiveSafe(playerZoneHighlight, false);
             SetActiveSafe(leftBridgeBaseHighlight, false);
             SetActiveSafe(rightBridgeBaseHighlight, false);

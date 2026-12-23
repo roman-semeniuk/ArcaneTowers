@@ -47,14 +47,14 @@ namespace ArcaneTowers.Combat
             allTowers.Clear();
         }
 
-        public static List<Health> GetAllActive()
+        public static IReadOnlyList<Health> GetAllActive()
         {
-            return new List<Health>(allActive);
+            return allActive;
         }
 
-        public static List<Tower> GetAllTowers()
+        public static IReadOnlyList<Tower> GetAllTowers()
         {
-            return new List<Tower>(allTowers);
+            return allTowers;
         }
 
         public static bool IsSideTowerDestroyed(Team towerTeam, Lane lane)

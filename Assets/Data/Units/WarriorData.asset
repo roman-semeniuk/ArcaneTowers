@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: WarriorData
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.UnitData
   unitName: Warrior
+  role: 1
   maxHealth: 883
   moveSpeed: 0.96
+  bodyRadius: 0
+  bodyMass: 1
+  knockbackImmune: 0
   attackDamage: 101
   attackInterval: 1.2
   attackRange: 0.9
