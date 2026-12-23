@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card_Drone
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.CardData
   cardName: Drone
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: aa3898d822e1a004bb375c5562a3d810, type: 3}
   energyCost: 4
   cardType: 0
   unitData: {fileID: 11400000, guid: 29e3e8d5e2fb804459773d81d0d103f4, type: 2}

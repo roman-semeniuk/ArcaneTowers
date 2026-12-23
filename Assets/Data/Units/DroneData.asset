@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: DroneData
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.UnitData
   unitName: Drone
-  maxHealth: 280
-  moveSpeed: 2.5
-  attackDamage: 65
-  attackInterval: 1
-  attackRange: 3.2
-  detectionRange: 4.5
+  maxHealth: 307
+  moveSpeed: 1.44
+  attackDamage: 90
+  attackInterval: 1.1
+  attackRange: 3.8
+  detectionRange: 5
   isFlying: 1
   canTargetGround: 1
   canTargetAir: 1

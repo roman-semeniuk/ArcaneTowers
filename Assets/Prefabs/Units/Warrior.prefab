@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 1039281631312904527}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.65, z: 0}
-  m_LocalScale: {x: 0.65, y: 0.65, z: 1}
+  m_LocalPosition: {x: 0, y: 0.78, z: 0}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8010627206800816771}
@@ -46,11 +46,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7547d8f93635f15409a91c59d487db02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.UI.WorldHealthBar
-  targetHealth: {fileID: 0}
+  targetHealth: {fileID: 2798376915667445559}
   backgroundRenderer: {fileID: 2278467445667626179}
   fillRenderer: {fileID: 1586722110497325322}
-  playerColor: {r: 0.2, g: 0.65, b: 1, a: 1}
-  enemyColor: {r: 0.95, g: 0.25, b: 0.25, a: 1}
+  playerColor: {r: 0.2, g: 0.72, b: 1, a: 1}
+  enemyColor: {r: 0.96, g: 0.26, b: 0.26, a: 1}
   hideWhenFull: 0
 --- !u!1 &1802608580141249133
 GameObject:
@@ -62,6 +62,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2342604067647886927}
   - component: {fileID: 6737956458863097588}
+  - component: {fileID: 4853385511647143767}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -79,7 +80,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.65, y: 0.65, z: 1}
+  m_LocalScale: {x: 0.95, y: 0.95, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1377198557600882083}
@@ -129,11 +130,11 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1009618461
-  m_SortingLayer: 5
+  m_SortingLayerID: -1580512835
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 7384290322352760091, guid: a418a391123accf419203928789d56f4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -144,6 +145,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &4853385511647143767
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802608580141249133}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bee2759f405a4cd4589148caa7c146dc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1861315744751851575
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,7 +241,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Units.UnitCombat
   firePoint: {fileID: 0}
-  meleeHitVfxPrefab: {fileID: 0}
+  meleeHitVfxPrefab: {fileID: 2603589644298432924, guid: d2dafa32bb0832c47982e943d68ecc52, type: 3}
+  useMagicShootSfx: 0
 --- !u!114 &4815277433829844470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233,12 +257,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Units.Unit
   visualRoot: {fileID: 2342604067647886927}
   spriteRenderer: {fileID: 6737956458863097588}
-  animator: {fileID: 0}
+  animator: {fileID: 4853385511647143767}
   healthBar: {fileID: 1699647022651491506}
   useHoverAnimation: 0
-  tintByTeam: 1
+  tintByTeam: 0
   playerTint: {r: 0.25, g: 0.65, b: 1, a: 1}
   enemyTint: {r: 0.95, g: 0.3, b: 0.3, a: 1}
+  playerSprite: {fileID: 0}
+  enemySprite: {fileID: 0}
+  playerAnimator: {fileID: 9100000, guid: bee2759f405a4cd4589148caa7c146dc, type: 2}
+  enemyAnimator: {fileID: 22100000, guid: 8222e5b27d9e80f42ac2601ff208d970, type: 2}
 --- !u!1 &5448979504502922325
 GameObject:
   m_ObjectHideFlags: 0
@@ -266,7 +294,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.4, y: 0.2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7677693556261080303}
@@ -320,12 +348,12 @@ SpriteRenderer:
   m_SortingLayer: 9
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 137350209972927885, guid: 854c8b025b948b34f93a56607e795d97, type: 3}
-  m_Color: {r: 0.1, g: 0.1, b: 0.1, a: 0.85}
+  m_Sprite: {fileID: 21300000, guid: 97430f3fd4d125446a49e9e87158c884, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.34375, y: 0.296875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -357,8 +385,8 @@ Transform:
   m_GameObject: {fileID: 6910920816584890753}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.32, y: 0.14, z: 1}
+  m_LocalPosition: {x: 0, y: -0.015, z: 0}
+  m_LocalScale: {x: 1.08, y: 0.11, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7677693556261080303}
@@ -412,8 +440,8 @@ SpriteRenderer:
   m_SortingLayer: 9
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 137350209972927885, guid: 854c8b025b948b34f93a56607e795d97, type: 3}
-  m_Color: {r: 0.2, g: 0.65, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 17002b0099c21914a8a8983edebcedbd, type: 3}
+  m_Color: {r: 0.2, g: 0.72, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

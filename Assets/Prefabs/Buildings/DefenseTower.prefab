@@ -1,5 +1,170 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1553670906623341123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4670807301309950090}
+  - component: {fileID: 3529978731476621826}
+  - component: {fileID: 8252958248861103662}
+  m_Layer: 0
+  m_Name: ArcaneCrystal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4670807301309950090
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1553670906623341123}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.8, z: 0}
+  m_LocalScale: {x: 0.62, y: 0.62, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2909836212513576187}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &3529978731476621826
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1553670906623341123}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: -1580512835
+  m_SortingLayer: 4
+  m_SortingOrder: 557
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: e41eb376129c3fe46b26dcfe9e978432, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1.5, y: 1.5}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!114 &8252958248861103662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1553670906623341123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 1684826099848314972
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 0.28, g: 0.88, b: 1, a: 1}
+  m_Intensity: 0.9
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 000000008f4ff703c9b52d7c919cb35abd49cba11d8e2d3c8fdea940f5e9582685e493e78b14e15di
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1.9
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1684826099848314972
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 3
+        m_SelectedSource:
+          rid: -2
+        m_Provider2DCache:
+          rid: -2
 --- !u!1 &2466670086666575917
 GameObject:
   m_ObjectHideFlags: 0
@@ -26,8 +191,8 @@ Transform:
   m_GameObject: {fileID: 2466670086666575917}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.78, z: 0}
-  m_LocalScale: {x: 0.8333333, y: 0.8333333, z: 1}
+  m_LocalPosition: {x: 0, y: 2.6, z: 0}
+  m_LocalScale: {x: 0.6666667, y: 0.6666667, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4916149316821243373}
@@ -49,8 +214,8 @@ MonoBehaviour:
   targetHealth: {fileID: 1693556944076943446}
   backgroundRenderer: {fileID: 8107471125119151686}
   fillRenderer: {fileID: 1168961854660615962}
-  playerColor: {r: 0.2, g: 0.65, b: 1, a: 1}
-  enemyColor: {r: 0.95, g: 0.25, b: 0.25, a: 1}
+  playerColor: {r: 0.2, g: 0.72, b: 1, a: 1}
+  enemyColor: {r: 0.96, g: 0.26, b: 0.26, a: 1}
   hideWhenFull: 0
 --- !u!1 &3309483674734307509
 GameObject:
@@ -77,7 +242,7 @@ Transform:
   m_GameObject: {fileID: 3309483674734307509}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.35, z: 0}
+  m_LocalPosition: {x: 0, y: 1.8, z: 0}
   m_LocalScale: {x: 0.83333325, y: 0.83333325, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -112,11 +277,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -3.2, y: -4.8, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
+  m_LocalScale: {x: 1.02, y: 1.02, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7157959213312431507}
   - {fileID: 2827199056291096489}
+  - {fileID: 4670807301309950090}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3521779729361500823
@@ -166,14 +332,14 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1580512835
   m_SortingLayer: 4
-  m_SortingOrder: 0
+  m_SortingOrder: 555
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 137350209972927885, guid: 854c8b025b948b34f93a56607e795d97, type: 3}
-  m_Color: {r: 0.22, g: 0.52, b: 0.95, a: 1}
+  m_Sprite: {fileID: 21300000, guid: b8e9132c62a48f747bb1a2a788918ba5, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -206,16 +372,22 @@ MonoBehaviour:
   team: 0
   lane: 0
   isMainFortress: 0
-  maxHealth: 1500
-  attackDamage: 35
-  attackInterval: 0.9
-  attackRange: 5
+  maxHealth: 1526
+  attackDamage: 55
+  attackInterval: 0.8
+  attackRange: 4.8
   firePoint: {fileID: 7157959213312431507}
   projectilePrefab: {fileID: 5542209338653970338, guid: ce0ed784a789c244eaabf9cfe0ea893d, type: 3}
   spriteRenderer: {fileID: 3521779729361500823}
-  destroyedSprite: {fileID: 0}
-  destroyedVfxPrefab: {fileID: 0}
+  playerSprite: {fileID: 21300000, guid: b8e9132c62a48f747bb1a2a788918ba5, type: 3}
+  enemySprite: {fileID: 21300000, guid: 3e428098d9b624043a56695c40b6fab0, type: 3}
+  destroyedSprite: {fileID: 21300000, guid: 295964a18a6db5f428716e5793c5c970, type: 3}
+  destroyedVfxPrefab: {fileID: 4925938730799080791, guid: 7f612637ddf807e46b82b7957403fb7a, type: 3}
   healthBar: {fileID: 8914173014861005043}
+  crystalRoot: {fileID: 4670807301309950090}
+  crystalRenderer: {fileID: 3529978731476621826}
+  playerCrystalSprite: {fileID: 21300000, guid: e41eb376129c3fe46b26dcfe9e978432, type: 3}
+  enemyCrystalSprite: {fileID: 21300000, guid: e1b199dbb761a384095c7dab8084ea6d, type: 3}
 --- !u!1 &8576970233549591578
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,7 +415,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.4, y: 0.2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2827199056291096489}
@@ -297,12 +469,12 @@ SpriteRenderer:
   m_SortingLayer: 9
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 137350209972927885, guid: 854c8b025b948b34f93a56607e795d97, type: 3}
-  m_Color: {r: 0.1, g: 0.1, b: 0.1, a: 0.85}
+  m_Sprite: {fileID: 21300000, guid: e8d3c1865a8385446867838854e103c8, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2.25, y: 0.796875}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -334,8 +506,8 @@ Transform:
   m_GameObject: {fileID: 9122151864037704009}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.32, y: 0.14, z: 1}
+  m_LocalPosition: {x: 0, y: 0.045, z: 0}
+  m_LocalScale: {x: 1.84, y: 0.34, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2827199056291096489}
@@ -389,8 +561,8 @@ SpriteRenderer:
   m_SortingLayer: 9
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 137350209972927885, guid: 854c8b025b948b34f93a56607e795d97, type: 3}
-  m_Color: {r: 0.2, g: 0.65, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 17002b0099c21914a8a8983edebcedbd, type: 3}
+  m_Color: {r: 0.2, g: 0.72, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

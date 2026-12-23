@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: ArcherData
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.UnitData
   unitName: Archer
-  maxHealth: 240
-  moveSpeed: 2
-  attackDamage: 48
-  attackInterval: 1
-  attackRange: 4.2
-  detectionRange: 5
+  maxHealth: 304
+  moveSpeed: 0.96
+  attackDamage: 112
+  attackInterval: 0.9
+  attackRange: 3.2
+  detectionRange: 4.5
   isFlying: 0
   canTargetGround: 1
   canTargetAir: 1

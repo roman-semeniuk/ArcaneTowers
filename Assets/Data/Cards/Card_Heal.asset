@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Card_Heal
   m_EditorClassIdentifier: Assembly-CSharp::ArcaneTowers.Data.CardData
   cardName: Heal spell
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 464ce731c78ffb2408edaf31234d3151, type: 3}
   energyCost: 3
   cardType: 1
   unitData: {fileID: 0}
   spellKind: 1
-  spellValue: 180
-  spellRadius: 2.5
+  spellValue: 270
+  spellRadius: 1.8
   spellPrefab: {fileID: 292420015125648041, guid: 2112a2fd1562fd64c99f9be0bd74fa68, type: 3}
