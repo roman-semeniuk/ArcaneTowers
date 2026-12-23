@@ -7,8 +7,8 @@ namespace ArcaneTowers.Cards
     {
         [SerializeField] private float maxEnergy = 10f;
         [SerializeField] private float startEnergy = 5f;
-        [SerializeField] private float normalRate = 0.5f;
-        [SerializeField] private float doubleRate = 1.0f;
+        [SerializeField] private float normalRate = 0.429f;
+        [SerializeField] private float doubleRate = 0.857f;
 
         public float CurrentEnergy { get; private set; }
         public float MaxEnergy => maxEnergy;

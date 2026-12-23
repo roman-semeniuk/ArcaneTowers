@@ -38,8 +38,13 @@ namespace ArcaneTowers.UI
 
             if (iconImage != null)
             {
-                iconImage.enabled = card != null && card.icon != null;
-                iconImage.sprite = card != null ? card.icon : null;
+                bool hasIcon = card != null && card.icon != null;
+                iconImage.enabled = hasIcon;
+                iconImage.sprite = hasIcon ? card.icon : null;
+                if (hasIcon)
+                {
+                    iconImage.color = Color.white;
+                }
             }
 
             if (nameText != null)

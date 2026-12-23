@@ -12,6 +12,9 @@ namespace ArcaneTowers.Combat
         public float MaxHP { get; private set; }
         public float CurrentHP { get; private set; }
         public bool IsAlive { get; private set; }
+        public Collider2D BodyCollider { get; private set; }
+
+        public static event Action<Team, float> OnAnyBuildingDamaged;
 
         public event Action<float, float> OnHealthChanged;
         public event Action<Health> OnDied;
@@ -20,6 +23,11 @@ namespace ArcaneTowers.Combat
 
         private void OnEnable()
         {
+            if (BodyCollider == null)
+            {
+                BodyCollider = GetComponent<Collider2D>();
+            }
+
             BattleRegistry.Register(this);
         }
 
@@ -42,6 +50,32 @@ namespace ArcaneTowers.Combat
             OnHealthChanged?.Invoke(CurrentHP, MaxHP);
         }
 
+        public void SetBodyCollider(Collider2D col)
+        {
+            BodyCollider = col;
+        }
+
+        public Vector2 GetFootPosition()
+        {
+            if (BodyCollider != null && BodyCollider.enabled)
+            {
+                return BodyCollider.transform.TransformPoint(BodyCollider.offset);
+            }
+
+            float fallbackOffset = IsBuilding ? -0.95f : (IsFlying ? 0f : -0.28f);
+            return (Vector2)transform.position + new Vector2(0f, fallbackOffset);
+        }
+
+        public Vector2 GetClosestPoint(Vector2 fromWorldPos)
+        {
+            if (BodyCollider != null && BodyCollider.enabled)
+            {
+                return BodyCollider.ClosestPoint(fromWorldPos);
+            }
+
+            return transform.position;
+        }
+
         public void TakeDamage(float amount)
         {
             if (!IsAlive || hasDied || amount <= 0f)
@@ -49,8 +83,15 @@ namespace ArcaneTowers.Combat
                 return;
             }
 
+            float applied = Mathf.Min(CurrentHP, amount);
             CurrentHP = Mathf.Max(0f, CurrentHP - amount);
             OnHealthChanged?.Invoke(CurrentHP, MaxHP);
+
+            if (IsBuilding && applied > 0f)
+            {
+                Team attackerTeam = Team == Team.Player ? Team.Enemy : Team.Player;
+                OnAnyBuildingDamaged?.Invoke(attackerTeam, applied);
+            }
 
             if (CurrentHP <= 0f)
             {

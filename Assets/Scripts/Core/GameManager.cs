@@ -4,6 +4,7 @@ using ArcaneTowers.AI;
 using ArcaneTowers.Cards;
 using ArcaneTowers.Combat;
 using ArcaneTowers.Data;
+using ArcaneTowers.Units;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,7 +12,7 @@ namespace ArcaneTowers.Core
 {
     public class GameManager : MonoBehaviour
     {
-        [SerializeField] private float matchDuration = 240f;
+        [SerializeField] private float matchDuration = 180f;
         [SerializeField] private float lastMinuteThreshold = 60f;
         [SerializeField] private EnergySystem playerEnergy;
         [SerializeField] private CardSystem playerCards;
@@ -53,8 +54,9 @@ namespace ArcaneTowers.Core
             if (battleSpawner != null)
             {
                 battleSpawner.OnCardPlayed += HandleCardPlayed;
-                battleSpawner.OnBuildingDamaged += HandleBuildingDamaged;
             }
+
+            Health.OnAnyBuildingDamaged += HandleBuildingDamaged;
         }
 
         private void OnDisable()
@@ -70,8 +72,9 @@ namespace ArcaneTowers.Core
             if (battleSpawner != null)
             {
                 battleSpawner.OnCardPlayed -= HandleCardPlayed;
-                battleSpawner.OnBuildingDamaged -= HandleBuildingDamaged;
             }
+
+            Health.OnAnyBuildingDamaged -= HandleBuildingDamaged;
         }
 
         private void Start()
@@ -233,8 +236,54 @@ namespace ArcaneTowers.Core
             if (placementController != null) placementController.SetInputEnabled(false);
             if (aiController != null) aiController.StopAI();
 
+            FreezeActiveEntities();
+
             OnMatchStateChanged?.Invoke(State);
             OnMatchEnded?.Invoke(result);
+        }
+
+        private void FreezeActiveEntities()
+        {
+            foreach (UnitCombat combat in FindObjectsByType<UnitCombat>())
+            {
+                if (combat != null)
+                {
+                    combat.enabled = false;
+                }
+            }
+
+            foreach (UnitMovement movement in FindObjectsByType<UnitMovement>())
+            {
+                if (movement != null)
+                {
+                    movement.Stop();
+                    movement.enabled = false;
+                }
+            }
+
+            foreach (Tower tower in allTowers)
+            {
+                if (tower != null)
+                {
+                    tower.SetCombatFrozen(true);
+                }
+            }
+
+            foreach (Projectile projectile in FindObjectsByType<Projectile>())
+            {
+                if (projectile != null)
+                {
+                    Destroy(projectile.gameObject);
+                }
+            }
+
+            foreach (SpellEffect spell in FindObjectsByType<SpellEffect>())
+            {
+                if (spell != null)
+                {
+                    spell.StopAllCoroutines();
+                }
+            }
         }
     }
 }

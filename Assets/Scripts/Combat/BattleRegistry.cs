@@ -100,7 +100,7 @@ namespace ArcaneTowers.Combat
                     continue;
                 }
 
-                float distance = Vector2.Distance(from, target.transform.position);
+                float distance = Vector2.Distance(from, target.GetClosestPoint(from));
                 if (distance <= range && distance < bestDistance)
                 {
                     bestDistance = distance;
@@ -137,7 +137,7 @@ namespace ArcaneTowers.Combat
                     continue;
                 }
 
-                if (Vector2.Distance(center, target.transform.position) <= radius)
+                if (Vector2.Distance(center, target.GetClosestPoint(center)) <= radius)
                 {
                     targets.Add(target);
                 }

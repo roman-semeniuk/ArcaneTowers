@@ -1,4 +1,5 @@
 using System;
+using ArcaneTowers.Audio;
 using ArcaneTowers.Combat;
 using ArcaneTowers.Core;
 using ArcaneTowers.Data;
@@ -23,6 +24,7 @@ namespace ArcaneTowers.Cards
         [SerializeField] private Color invalidPlacementColor = new Color(1f, 0.25f, 0.25f, 0.4f);
         [SerializeField] private Color spellValidColor = new Color(1f, 0.55f, 0.15f, 0.38f);
         [SerializeField] private Color healSpellValidColor = new Color(0.2f, 1f, 0.55f, 0.42f);
+        [SerializeField] private Color unitRangeColor = new Color(1f, 0.85f, 0.1f, 0.52f);
 
         public int SelectedSlot { get; private set; } = -1;
         public event Action<int> OnSlotSelectionChanged;
@@ -54,38 +56,53 @@ namespace ArcaneTowers.Cards
                 return;
             }
 
-            playerZoneHighlight.transform.position = new Vector3(0f, -4.325f, 0f);
-            playerZoneHighlight.transform.localScale = new Vector3(11f, 7.75f, 1f);
+            ArenaWaypoints aw = FindAnyObjectByType<ArenaWaypoints>();
+            float riverY = aw != null ? aw.RiverY : -0.5f;
+            float minY = aw != null ? aw.ArenaRect.yMin : -8.55f;
+            float width = aw != null ? aw.ArenaRect.width : 11.5f;
+            float halfWidth = width * 0.5f;
+
+            float southTop = riverY - 0.45f;
+            float southHeight = southTop - minY;
+            float southCenterY = (minY + southTop) * 0.5f;
+
+            playerZoneHighlight.transform.position = new Vector3(0f, southCenterY, 0f);
+            playerZoneHighlight.transform.localScale = new Vector3(width, southHeight, 1f);
 
             leftBridgeBaseHighlight = CreateZonePiece(
                 "LeftBridgeBaseHighlight",
-                new Vector3(-3.2f, -0.15f, 0f),
-                new Vector3(1.8f, 0.6f, 1f));
+                new Vector3(-3.75f, riverY - 0.15f, 0f),
+                new Vector3(1.9f, 0.6f, 1f));
 
             rightBridgeBaseHighlight = CreateZonePiece(
                 "RightBridgeBaseHighlight",
-                new Vector3(3.2f, -0.15f, 0f),
-                new Vector3(1.8f, 0.6f, 1f));
+                new Vector3(3.75f, riverY - 0.15f, 0f),
+                new Vector3(1.9f, 0.6f, 1f));
+
+            float pocketBottom = riverY + 0.45f;
+            float pocketTop = 3.7f;
+            float pocketHeight = pocketTop - pocketBottom;
+            float pocketCenterY = (pocketBottom + pocketTop) * 0.5f;
 
             leftPocketHighlight = CreateZonePiece(
                 "LeftPocketZoneHighlight",
-                new Vector3(-2.75f, 2.325f, 0f),
-                new Vector3(5.5f, 3.75f, 1f));
+                new Vector3(-halfWidth * 0.5f, pocketCenterY, 0f),
+                new Vector3(halfWidth, pocketHeight, 1f));
 
             leftBridgePocketHighlight = CreateZonePiece(
                 "LeftBridgePocketHighlight",
-                new Vector3(-3.2f, 0.3f, 0f),
-                new Vector3(1.8f, 0.3f, 1f));
+                new Vector3(-3.75f, riverY + 0.3f, 0f),
+                new Vector3(1.9f, 0.3f, 1f));
 
             rightPocketHighlight = CreateZonePiece(
                 "RightPocketZoneHighlight",
-                new Vector3(2.75f, 2.325f, 0f),
-                new Vector3(5.5f, 3.75f, 1f));
+                new Vector3(halfWidth * 0.5f, pocketCenterY, 0f),
+                new Vector3(halfWidth, pocketHeight, 1f));
 
             rightBridgePocketHighlight = CreateZonePiece(
                 "RightBridgePocketHighlight",
-                new Vector3(3.2f, 0.3f, 0f),
-                new Vector3(1.8f, 0.3f, 1f));
+                new Vector3(3.75f, riverY + 0.3f, 0f),
+                new Vector3(1.9f, 0.3f, 1f));
         }
 
         private SpriteRenderer CreateZonePiece(string objName, Vector3 pos, Vector3 scale)
@@ -123,6 +140,7 @@ namespace ArcaneTowers.Cards
             CardData card = playerCards.GetCardInSlot(slotIndex);
             if (card == null || !playerEnergy.CanAfford(card.energyCost))
             {
+                AudioManager.Instance?.PlayInvalidPlacement();
                 return;
             }
 
@@ -141,6 +159,7 @@ namespace ArcaneTowers.Cards
             CardData card = playerCards.GetCardInSlot(slotIndex);
             if (card == null || !playerEnergy.CanAfford(card.energyCost))
             {
+                AudioManager.Instance?.PlayInvalidPlacement();
                 return;
             }
 
@@ -181,7 +200,10 @@ namespace ArcaneTowers.Cards
 
             if (!isOverUI && battleSpawner != null && SelectedSlot >= 0)
             {
-                battleSpawner.TryPlayCard(Team.Player, SelectedSlot, worldPos);
+                if (!battleSpawner.TryPlayCard(Team.Player, SelectedSlot, worldPos))
+                {
+                    AudioManager.Instance?.PlayInvalidPlacement();
+                }
             }
 
             CancelSelection();
@@ -239,6 +261,10 @@ namespace ArcaneTowers.Cards
                 {
                     CancelSelection();
                 }
+                else
+                {
+                    AudioManager.Instance?.PlayInvalidPlacement();
+                }
             }
         }
 
@@ -274,12 +300,20 @@ namespace ArcaneTowers.Cards
                 SetActiveSafe(rightPocketHighlight, rightOpen);
                 SetActiveSafe(rightBridgePocketHighlight, rightOpen);
 
-                SetActiveSafe(spellRadiusIndicator, false);
+                bool valid = !isOverUI && battleSpawner != null &&
+                             battleSpawner.IsValidPlacement(Team.Player, CardType.Troop, worldPos);
+
+                if (card.unitData != null && card.unitData.projectilePrefab != null)
+                {
+                    UpdateRadiusIndicator(worldPos, card.unitData.attackRange, valid ? unitRangeColor : invalidPlacementColor, !isOverUI);
+                }
+                else
+                {
+                    SetActiveSafe(spellRadiusIndicator, false);
+                }
 
                 if (unitGhostPreview != null)
                 {
-                    bool valid = !isOverUI && battleSpawner != null &&
-                                 battleSpawner.IsValidPlacement(Team.Player, CardType.Troop, worldPos);
                     unitGhostPreview.gameObject.SetActive(!isOverUI);
                     unitGhostPreview.transform.position = new Vector3(worldPos.x, worldPos.y, 0f);
                     unitGhostPreview.color = valid ? validPlacementColor : invalidPlacementColor;
@@ -296,18 +330,34 @@ namespace ArcaneTowers.Cards
                 SetActiveSafe(rightBridgePocketHighlight, false);
                 SetActiveSafe(unitGhostPreview, false);
 
-                if (spellRadiusIndicator != null)
-                {
-                    bool valid = !isOverUI && battleSpawner != null &&
-                                 battleSpawner.IsValidPlacement(Team.Player, CardType.Spell, worldPos);
-                    spellRadiusIndicator.gameObject.SetActive(!isOverUI);
-                    spellRadiusIndicator.transform.position = new Vector3(worldPos.x, worldPos.y, 0f);
-                    float diameter = card.spellRadius * 2f;
-                    spellRadiusIndicator.transform.localScale = new Vector3(diameter, diameter, 1f);
-                    Color validSpellColor = card.spellKind == SpellKind.HealAoE ? healSpellValidColor : spellValidColor;
-                    spellRadiusIndicator.color = valid ? validSpellColor : invalidPlacementColor;
-                }
+                bool valid = !isOverUI && battleSpawner != null &&
+                             battleSpawner.IsValidPlacement(Team.Player, CardType.Spell, worldPos);
+                Color validSpellColor = card.spellKind == SpellKind.HealAoE ? healSpellValidColor : spellValidColor;
+                UpdateRadiusIndicator(worldPos, card.spellRadius, valid ? validSpellColor : invalidPlacementColor, !isOverUI);
             }
+        }
+
+        private void UpdateRadiusIndicator(Vector2 centerPos, float radius, Color color, bool visible)
+        {
+            if (spellRadiusIndicator == null)
+            {
+                return;
+            }
+
+            spellRadiusIndicator.gameObject.SetActive(visible);
+            if (!visible)
+            {
+                return;
+            }
+
+            spellRadiusIndicator.transform.position = new Vector3(centerPos.x, centerPos.y, 0f);
+            float diameter = radius * 2f;
+            float spriteUnitWidth = spellRadiusIndicator.sprite != null
+                ? Mathf.Max(0.01f, spellRadiusIndicator.sprite.bounds.size.x)
+                : 1f;
+            float targetScale = diameter / spriteUnitWidth;
+            spellRadiusIndicator.transform.localScale = new Vector3(targetScale, targetScale, 1f);
+            spellRadiusIndicator.color = color;
         }
 
         private void HideVisuals()

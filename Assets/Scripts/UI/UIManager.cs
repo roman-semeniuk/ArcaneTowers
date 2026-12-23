@@ -1,3 +1,4 @@
+using ArcaneTowers.Audio;
 using ArcaneTowers.Cards;
 using ArcaneTowers.Core;
 using ArcaneTowers.Data;
@@ -21,6 +22,8 @@ namespace ArcaneTowers.UI
         [SerializeField] private TMP_Text playerHpText;
         [SerializeField] private TMP_Text enemyHpText;
         [SerializeField] private TMP_Text difficultyBadgeText;
+        [SerializeField] private Button muteButton;
+        [SerializeField] private TMP_Text muteButtonText;
 
         [Header("Right Sidebar")]
         [SerializeField] private Image energyBarFill;
@@ -63,6 +66,11 @@ namespace ArcaneTowers.UI
             if (restartButton != null)
             {
                 restartButton.onClick.AddListener(HandleRestartClicked);
+            }
+
+            if (muteButton != null)
+            {
+                muteButton.onClick.AddListener(HandleMuteClicked);
             }
         }
 
@@ -125,6 +133,7 @@ namespace ArcaneTowers.UI
             if (resultPanel != null) resultPanel.SetActive(false);
             if (startPanel != null) startPanel.SetActive(true);
             RefreshTowerHPTexts();
+            RefreshMuteButtonText();
         }
 
         private void Update()
@@ -179,6 +188,27 @@ namespace ArcaneTowers.UI
             {
                 gameManager.RestartGame();
             }
+        }
+
+        private void HandleMuteClicked()
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.ToggleMute();
+            }
+
+            RefreshMuteButtonText();
+        }
+
+        private void RefreshMuteButtonText()
+        {
+            if (muteButtonText == null)
+            {
+                return;
+            }
+
+            bool muted = AudioManager.Instance != null && AudioManager.Instance.IsMuted;
+            muteButtonText.text = muted ? "Звук: ВИМК" : "Звук: УВІМК";
         }
 
         private void HandleMatchStateChanged(MatchState state)
@@ -259,8 +289,13 @@ namespace ArcaneTowers.UI
             CardData nextCard = playerCards.PeekNextCard();
             if (nextCardIcon != null)
             {
-                nextCardIcon.enabled = nextCard != null && nextCard.icon != null;
-                nextCardIcon.sprite = nextCard != null ? nextCard.icon : null;
+                bool hasNextIcon = nextCard != null && nextCard.icon != null;
+                nextCardIcon.enabled = hasNextIcon;
+                nextCardIcon.sprite = hasNextIcon ? nextCard.icon : null;
+                if (hasNextIcon)
+                {
+                    nextCardIcon.color = Color.white;
+                }
             }
 
             if (nextCardNameText != null)

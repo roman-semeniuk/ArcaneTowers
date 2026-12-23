@@ -15,6 +15,8 @@ namespace ArcaneTowers.Cards
         [SerializeField] private CardSystem playerCards;
         [SerializeField] private EnergySystem enemyEnergy;
         [SerializeField] private CardSystem enemyCards;
+        [SerializeField] private GameObject spawnVfxPrefab;
+        [SerializeField] private Vector2 spawnVfxOffset = new Vector2(0f, -0.22f);
 
         public event Action<CardData, Team> OnCardPlayed;
         public event Action<Team, float> OnBuildingDamaged;
@@ -37,7 +39,7 @@ namespace ArcaneTowers.Cards
             }
 
             float riverY = arenaWaypoints.RiverY;
-            bool onBridge = Mathf.Abs(Mathf.Abs(worldPos.x) - 3.2f) <= 0.9f;
+            bool onBridge = Mathf.Abs(Mathf.Abs(worldPos.x) - 3.75f) <= 0.95f;
             bool inRiverWater = Mathf.Abs(worldPos.y - riverY) < 0.45f && !onBridge;
 
             if (inRiverWater)
@@ -55,7 +57,7 @@ namespace ArcaneTowers.Cards
                 }
 
                 bool pocketOpen = BattleRegistry.IsSideTowerDestroyed(Team.Enemy, lane);
-                return pocketOpen && worldPos.y <= 4.2f;
+                return pocketOpen && worldPos.y <= 3.7f;
             }
 
             if (worldPos.y >= riverY - 0.15f)
@@ -64,7 +66,7 @@ namespace ArcaneTowers.Cards
             }
 
             bool enemyPocketOpen = BattleRegistry.IsSideTowerDestroyed(Team.Player, lane);
-            return enemyPocketOpen && worldPos.y >= -4.2f;
+            return enemyPocketOpen && worldPos.y >= -4.7f;
         }
 
         public bool TryPlayCard(Team team, int slotIndex, Vector2 worldPos)
@@ -104,6 +106,11 @@ namespace ArcaneTowers.Cards
                     Lane lane = arenaWaypoints.GetLaneForPosition(worldPos);
                     Transform[] waypoints = arenaWaypoints.GetWaypoints(team, lane, card.unitData.isFlying);
                     GameObject unitObj = Instantiate(card.unitData.unitPrefab, worldPos, Quaternion.identity, parent);
+                    if (spawnVfxPrefab != null)
+                    {
+                        Vector3 vfxPos = new Vector3(worldPos.x + spawnVfxOffset.x, worldPos.y + spawnVfxOffset.y, 0f);
+                        Instantiate(spawnVfxPrefab, vfxPos, Quaternion.identity, parent);
+                    }
                     if (unitObj.TryGetComponent(out Unit unit))
                     {
                         unit.Initialize(card.unitData, team, lane, waypoints);

@@ -6,13 +6,79 @@ namespace ArcaneTowers.Core
 {
     public class ArenaWaypoints : MonoBehaviour
     {
-        [SerializeField] private Rect arenaRect = new Rect(-5.5f, -8.2f, 11f, 16.4f);
+        [SerializeField] private Rect arenaRect = new Rect(-5.75f, -8.3f, 11.5f, 16.6f);
         [SerializeField] private float riverY = 0f;
         [SerializeField] private Transform[] leftLaneWaypoints;
         [SerializeField] private Transform[] rightLaneWaypoints;
 
+        [Header("River Barriers (2.5D Inset)")]
+        [SerializeField] private bool createRiverColliders = true;
+        [SerializeField] private float bridgeCenterX = 3.75f;
+        [SerializeField] private float bridgeHalfWidth = 0.72f;
+        [SerializeField] private float riverWallHeight = 0.60f;
+        [SerializeField] private float riverWallOuterX = 7.0f;
+
         public Rect ArenaRect => arenaRect;
         public float RiverY => riverY;
+        public float BridgeCenterX => bridgeCenterX;
+        public float BridgeHalfWidth => bridgeHalfWidth;
+        public float RiverWallHeight => riverWallHeight;
+
+        private void Awake()
+        {
+            if (createRiverColliders)
+            {
+                BuildRiverColliders();
+            }
+        }
+
+        private void BuildRiverColliders()
+        {
+            Transform existing = transform.Find("RiverBarriers");
+            if (existing != null)
+            {
+                return;
+            }
+
+            var container = new GameObject("RiverBarriers");
+            container.transform.SetParent(transform, false);
+            container.transform.position = Vector3.zero;
+
+            var rb = container.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Static;
+            rb.simulated = true;
+
+            float leftBridgeMin = -bridgeCenterX - bridgeHalfWidth;
+            float leftBridgeMax = -bridgeCenterX + bridgeHalfWidth;
+            float rightBridgeMin = bridgeCenterX - bridgeHalfWidth;
+            float rightBridgeMax = bridgeCenterX + bridgeHalfWidth;
+
+            CreateRiverWallSegment(container.transform, "RiverWall_Left", -riverWallOuterX, leftBridgeMin);
+            CreateRiverWallSegment(container.transform, "RiverWall_Center", leftBridgeMax, rightBridgeMin);
+            CreateRiverWallSegment(container.transform, "RiverWall_Right", rightBridgeMax, riverWallOuterX);
+        }
+
+        private void CreateRiverWallSegment(Transform parent, string segName, float minX, float maxX)
+        {
+            float width = maxX - minX;
+            if (width <= 0.05f)
+            {
+                return;
+            }
+
+            var seg = new GameObject(segName);
+            seg.transform.SetParent(parent, false);
+            seg.transform.position = new Vector3((minX + maxX) * 0.5f, riverY, 0f);
+
+            var col = seg.AddComponent<BoxCollider2D>();
+            col.size = new Vector2(width, riverWallHeight);
+            col.isTrigger = false;
+        }
+
+        public float GetNearestBridgeX(float worldX)
+        {
+            return worldX < 0f ? -bridgeCenterX : bridgeCenterX;
+        }
 
         public void SetWaypoints(Transform[] leftWaypoints, Transform[] rightWaypoints)
         {
@@ -77,8 +143,37 @@ namespace ArcaneTowers.Core
             Gizmos.color = Color.cyan;
             Gizmos.DrawLine(new Vector3(arenaRect.xMin, riverY, 0f), new Vector3(arenaRect.xMax, riverY, 0f));
 
+            if (createRiverColliders)
+            {
+                Gizmos.color = new Color(0.15f, 0.9f, 1f, 0.35f);
+                float leftMin = -bridgeCenterX - bridgeHalfWidth;
+                float leftMax = -bridgeCenterX + bridgeHalfWidth;
+                float rightMin = bridgeCenterX - bridgeHalfWidth;
+                float rightMax = bridgeCenterX + bridgeHalfWidth;
+
+                DrawWallGizmo(-riverWallOuterX, leftMin);
+                DrawWallGizmo(leftMax, rightMin);
+                DrawWallGizmo(rightMax, riverWallOuterX);
+            }
+
             DrawLaneGizmos(leftLaneWaypoints, new Color(0.3f, 0.85f, 1f));
             DrawLaneGizmos(rightLaneWaypoints, Color.yellow);
+        }
+
+        private void DrawWallGizmo(float minX, float maxX)
+        {
+            float width = maxX - minX;
+            if (width <= 0.05f)
+            {
+                return;
+            }
+
+            Vector3 c = new Vector3((minX + maxX) * 0.5f, riverY, 0f);
+            Vector3 s = new Vector3(width, riverWallHeight, 0.05f);
+            Gizmos.DrawCube(c, s);
+            Gizmos.color = new Color(0.15f, 0.9f, 1f, 0.85f);
+            Gizmos.DrawWireCube(c, s);
+            Gizmos.color = new Color(0.15f, 0.9f, 1f, 0.35f);
         }
 
         private void DrawLaneGizmos(Transform[] waypoints, Color color)
